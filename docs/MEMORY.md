@@ -185,7 +185,8 @@ gRPC к MDM (`mdm-grpc-url` test `172.18.32.178`/uat `172.18.32.64`, port 6565),
   (СЗВ-М, СЗВ-ТД, СЗВ-СТАЖ, СЗВ-ИСХ, ОДВ-1, СЗВ-КОРР, СЗВ-К, ЕФС-1, СЗВ-DSO). Единый поток:
   `selectReportType(formType)` + `sendXml(resource)` + `signAndSendReport()` (API/xmldsig) + проверка статуса.
   Код типа отчёта передаётся через свойство `evs.sign.report-type-code` (1..9).
-  4-ФСС (код 10) — отключённый TODO-тест (нет XML-фикстуры в репозитории).
+  4-ФСС (код 10) подключается автоматически, если задан путь к фикстуре:
+  `-Devs.f4fss.xml=<path>` или `EVS_F4FSS_XML` (в репозитории файла нет).
 - Общий фасад: `SzvReportsSteps` (authorize/addReports/selectReportType/sendXml…); подписание —
   `ReportSignSteps.signAndSendReport()` (универсально: тип из `itemId` + свойство `reportTypeCode`).
 - Фикстуры XML: `src/test/resources/application/{szv-m,szv-td,Szv_Stazh,Szv_Ish,Szv_Corr,szv_k,Szv_Dso,odv_1,EFS}/…`

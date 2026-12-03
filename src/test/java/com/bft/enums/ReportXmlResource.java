@@ -1,5 +1,7 @@
 package com.bft.enums;
 
+import java.io.File;
+
 /**
  * Ресурс XML-файла для загрузки отчёта (путь к файлу).
  *
@@ -36,6 +38,7 @@ public enum ReportXmlResource {
     EFS_OSS_AF2("C:\\test\\EFS\\EFS_STAZH.xml"),
     EFS_FULL_ECP("src/test/resources/application/EFS/PFR_154_EFS-1.xml"),
     EFS_FULL_AF2("C:\\test\\EFS\\EFS_STAZH.xml"),
+    F4FSS(resolveF4FssPath()),
     DOC_PNG("src/test/resources/img/1.png");
 
     private final String path;
@@ -45,11 +48,31 @@ public enum ReportXmlResource {
     }
 
     /**
+     * Проверяет, что файл ресурса реально существует. Нужно для опциональных фикстур
+     * (например, 4-ФСС), которых нет в репозитории.
+     */
+    public boolean isAvailable() {
+        return !path.isEmpty() && new File(path).isFile();
+    }
+
+    /**
      * Путь к файлу (относительный от корня проекта или абсолютный).
      *
      * @return путь к XML или иному ресурсу
      */
     public String getPath() {
         return path;
+    }
+
+    /**
+     * 4-ФСС: в репозитории нет фикстуры. Путь задаётся снаружи:
+     * {@code -Devs.f4fss.xml=<path>} или {@code EVS_F4FSS_XML=<path>}.
+     */
+    private static String resolveF4FssPath() {
+        String path = System.getProperty("evs.f4fss.xml");
+        if (path == null || path.trim().isEmpty()) {
+            path = System.getenv("EVS_F4FSS_XML");
+        }
+        return path == null ? "" : path.trim();
     }
 }

@@ -14,9 +14,7 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -36,12 +34,16 @@ import static com.bft.pw.Selenide.refresh;
  * (см. {@code ReportTypeDto}: 1=СЗВ-М, 2=СЗВ-ТД, 3=СЗВ-СТАЖ, 4=СЗВ-ИСХ, 5=ОДВ-1,
  * 6=СЗВ-КОРР, 7=СЗВ-К, 8=ЕФС-1, 9=СЗВ-DSO, 10=4-ФСС).
  *
+ * <p>4-ФСС: фикстуры в репозитории нет. Если задать путь через
+ * {@code -Devs.f4fss.xml=<path>} (или {@code EVS_F4FSS_XML}), кейс добавится в параметризацию
+ * автоматически; без файла он просто не выполняется.
+ *
  * <p>Запуск на стенде:
  * <pre>
  * mvn test -Dtest=AllReportsSignTest \
  *   -Dservice.graphql-mesh.url=http://localhost:20266 \
  *   -Devs.sign.mode=api -Devs.sign.transport=graphql -Devs.sign.xmldsig=true \
- *   -Devs.sign.variant=common -Devs.sign.pem-dir=src/test/resources/certs -Dheadless=true
+ *   -Devs.sign.variant=common -Devs.sign.pem-dir=src/test/resources/certs -Dselenide.headless=true
  * </pre>
  */
 @Tag("lk-insurer")
@@ -57,7 +59,7 @@ public class AllReportsSignTest extends UITestBase {
     private final ReportSignSteps signSteps = new ReportSignSteps();
 
     static Stream<Arguments> reportCases() {
-        return Stream.of(
+        Stream<Arguments> cases = Stream.of(
                 Arguments.of("СЗВ-М",     ReportFormType.SZVM,    ReportXmlResource.SZV_M,          "1"),
                 Arguments.of("СЗВ-ТД",    ReportFormType.SZVTD,   ReportXmlResource.SZV_TD_TYPE1,   "2"),
                 Arguments.of("СЗВ-СТАЖ",  ReportFormType.SZVSTAZH, ReportXmlResource.SZV_STAZH_AF2, "3"),
@@ -67,8 +69,12 @@ public class AllReportsSignTest extends UITestBase {
                 Arguments.of("СЗВ-К",     ReportFormType.SZVK,    ReportXmlResource.SZV_K_AF2,     "7"),
                 Arguments.of("ЕФС-1",     ReportFormType.EFS1,    ReportXmlResource.EFS_FULL_ECP,  "8"),
                 Arguments.of("СЗВ-DSO",   ReportFormType.SZVDSO,  ReportXmlResource.SZV_DSO_AF2,   "9")
-                // 4-ФСС (10) — нет XML-фикстуры в репозитории; см. disabled-тест ниже (TODO).
         );
+        if (!ReportXmlResource.F4FSS.isAvailable()) {
+            return cases;
+        }
+        return Stream.concat(cases, Stream.of(
+                Arguments.of("4-ФСС", ReportFormType.F4FSS, ReportXmlResource.F4FSS, "10")));
     }
 
     @ParameterizedTest(name = "Подписание отчёта: {0}")
@@ -131,24 +137,5 @@ public class AllReportsSignTest extends UITestBase {
         assertions.assertTrue(status.matches("(?i).*(отправлен|подписан|принят).*"),
                 "Статус отчёта " + displayName + " должен подтверждать отправку/подписание. Фактический: '"
                         + status + "'");
-    }
-
-    /**
-     * TODO: 4-ФСС (reportTypeCode=10) — в репозитории пока нет XML-фикстуры.
-     * Когда появится файл, добавить соответствующий {@link ReportXmlResource} и включить
-     * в {@link #reportCases()}. Здесь оставлен отключённый шаблон для быстрого подключения.
-     */
-    @Tag("disabled")
-    @org.junit.jupiter.api.Disabled("Нет XML-фикстуры 4-ФСС (reportTypeCode=10)")
-    @Test
-    @Story("XML Upload + Подписание")
-    @Description("Заглушка для 4-ФСС: требуется XML-фикстура")
-    public void signF4Fss_pendingFixture() {
-        // steps.authorizeEVS(...); steps.addReports();
-        // steps.selectReportType(ReportFormType.F4FSS); steps.addNewReport();
-        // steps.sendXml(ReportXmlResource.<F4FSS>); // добавить ресурс
-        // System.setProperty("evs.sign.report-type-code", "10");
-        // signSteps.signAndSendReport(); ...
-        org.junit.jupiter.api.Assumptions.assumeTrue(false, "4-ФСС: ожидается XML-фикстура");
     }
 }
