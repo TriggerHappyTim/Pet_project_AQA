@@ -90,6 +90,8 @@ src/test/java/com/bft/
 8. **Мягкие проверки:** `assertions.*` из `BaseTest`; вручную `assertAll()` не вызывайте.
 9. **Flaky:** не ретраить молча — `flaky` + issue + `@DisabledByIssue("TICKET-123")`
    или `@DisabledByInfrastructure`; `@Retry` — только из `scripts/retry-allowlist.txt`.
+   `@DisabledByIssue` проверяет статус через Jira, если заданы `JIRA_URL`/`JIRA_TOKEN`
+   (fallback — `TMS_URL`/`TMS_TOKEN`); без доступа тест остаётся отключённым.
 10. **Не дублировать** существующие сценарии; новый тест — по `NEW_TESTS_GUIDE.md`
     и шаблону `test/template/NewFeatureTestTemplate.java`.
 

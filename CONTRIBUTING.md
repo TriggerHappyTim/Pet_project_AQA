@@ -165,6 +165,11 @@ mvn test --% -Devt.auth.bypass=true -Devs.auth.bypass.cookie=<cookie> -Dtest=...
 | Проблема стенда/инфраструктуры | `@DisabledByInfrastructure("<причина>")` |
 | Тест не подходит конкретному контуру | `@DisabledOnEnvironment({"TEST"})` |
 
+`@DisabledByIssue` умеет проверять статус задачи через Jira REST API: если заданы
+`JIRA_URL`/`JIRA_TOKEN` (или `TMS_URL`/`TMS_TOKEN`), закрытая задача включает тест,
+открытая — отключает. Если Jira недоступна, тест остаётся отключённым.
+Для локального обхода проверки используйте `-DDISABLE_JIRA_CHECK=true`.
+
 Правила:
 
 - Причину описывай **на русском** и конкретно: что именно не работает, где (контур, сервис, TraceId).
