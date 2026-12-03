@@ -179,9 +179,10 @@ public final class ReportFillers {
     }
 
     /**
-     * ЕФС-1: общая информация (EFS) + событие трудовой деятельности + ЗЛ (ЕФС-формат).
-     * Примечание: покрыт только «шапка» и раздел 1.1 (ТД). Остальные разделы ЕФС-1
-     * (СТАЖ, СЗВ-ПГОС, ОСС, ДСВ-3) требуют новых методов в ReportDataEntrySteps.
+     * ЕФС-1: общая информация (EFS) + событие трудовой деятельности + ЗЛ (ЕФС-формат)
+     * + минимальный раздел СТАЖ.
+     * Примечание: разделы СЗВ-ПГОС, ОСС и ДСВ-3 пока не покрыты — для них нужны отдельные
+     * сценарии в ReportDataEntrySteps.
      */
     static final class Efs1Fill implements ManualReportFiller {
         @Override
@@ -308,7 +309,6 @@ static final class SzvKorrFill implements ManualReportFiller {
 
     /**
      * СЗВ-DSO: общая информация + ЗЛ (DSO-формат) + периоды DSO-L и DSO-U.
-     * Примечание: разделы ЕФС-1 (СЗВ-ПГОС, ОСС, ДСВ-3) не реализованы — TODO.
      */
     static final class SzvDsoFill implements ManualReportFiller {
         @Override

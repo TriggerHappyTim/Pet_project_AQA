@@ -48,13 +48,8 @@ public final class UrlConstants {
      */
     public static final String EVS_ARCHIVE_URL = getArchiveUrl();
 
-    // ========== API (Заглушки/Статические) ==========
-
-    /**
-     * Базовый URL API по умолчанию.
-     * TODO: Заменить на динамическое определение при реализации API тестов.
-     */
-    public static final String API_BASE_URL_DEFAULT = "https://api.example.com";
+    // ========== API ==========
+    // API-тесты в проекте пока не реализованы; динамический базовый URL появится вместе с ними.
 
     /**
      * Вспомогательный метод для формирования URL архива.

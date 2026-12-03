@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
  *   <li>Скопируйте этот файл в пакет <code>com.bft.LK_Insurence.&lt;ИМЯ_МОДУЛЯ&gt;</code> (или
  *       <code>com.bft.LK_Archive</code>) и переименуйте класс в соответствии с проверяемым
  *       функционалом (например, {@code NewReportCreationTest}).</li>
- *   <li>Замените примеры {@code // TODO} реальными шагами из {@code com.bft.steps.*}.</li>
+ *   <li>Замените примеры-заглушки реальными шагами из {@code com.bft.steps.*}.</li>
  *   <li>Добавьте {@code @Test}-метод с понятным именем и корректной группой (см. NEW_TESTS_GUIDE.md).</li>
  * </ol>
  *

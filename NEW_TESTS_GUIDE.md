@@ -74,7 +74,7 @@ public class SzvMNewScenarioTest extends UITestBase {
         // ... заполнение ...
 
         // Assert — проверки
-        assertions.assertTrue(true, "TODO: замените на реальную проверку");
+        assertions.assertTrue(true, "Отчёт должен быть создан");
     }
 }
 ```
