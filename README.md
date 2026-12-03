@@ -13,6 +13,12 @@
 > ⚠️ README местами устарел. Источник истины — код, [CONTRIBUTING.md](CONTRIBUTING.md),
 > [docs/LK_GUIDE.md](docs/LK_GUIDE.md), [AGENTS.md](AGENTS.md).
 >
+> 🚀 **Впервые в проекте?** Начните с [ONBOARDING.md](ONBOARDING.md) — установка, переменные
+> окружения, первый тест и частые проблемы.
+>
+> 🤖 **Пишете тесты с ИИ?** Приложите [AI_TESTING_CONTEXT.md](AI_TESTING_CONTEXT.md) —
+> там стек, конвенции и два golden example.
+>
 > 🌐 **Контуры:** основной контур для UI-smoke — **UAT** (`mvn test -P uat -Dgroups="lk-insurer & smoke"`).
 > Контур TEST сейчас нестабилен (РС, регистрация gRPC ЕФС-1) — подробности в `docs/LK_GUIDE.md`.
 
