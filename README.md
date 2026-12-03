@@ -17,7 +17,7 @@
 > окружения, первый тест и частые проблемы.
 >
 > 🤖 **Пишете тесты с ИИ?** Приложите [AI_TESTING_CONTEXT.md](AI_TESTING_CONTEXT.md) —
-> там стек, конвенции и два golden example.
+> там стек, конвенции и два golden example. Готовый промт — [AI_PROMPT_TEMPLATE.md](AI_PROMPT_TEMPLATE.md).
 >
 > 🌐 **Контуры:** основной контур для UI-smoke — **UAT** (`mvn test -P uat -Dgroups="lk-insurer & smoke"`).
 > Контур TEST сейчас нестабилен (РС, регистрация gRPC ЕФС-1) — подробности в `docs/LK_GUIDE.md`.

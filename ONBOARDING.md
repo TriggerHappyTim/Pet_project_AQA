@@ -196,6 +196,7 @@ mvn -B -DskipTests test-compile
 |---|---|
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 10 конвенций, Definition of Done, quality gates |
 | [AI_TESTING_CONTEXT.md](AI_TESTING_CONTEXT.md) | контекст и golden examples для ИИ-ассистента |
+| [AI_PROMPT_TEMPLATE.md](AI_PROMPT_TEMPLATE.md) | готовый промт для старта работы с ИИ |
 | [NEW_TESTS_GUIDE.md](NEW_TESTS_GUIDE.md) | пошагово: как добавить новый тест |
 | [BEGINNERS_GUIDE.md](BEGINNERS_GUIDE.md) | учебник «с нуля до первого теста» |
 | [docs/LK_GUIDE.md](docs/LK_GUIDE.md) | конвенции ЛК и масштабирование на 9 кабинетов |
